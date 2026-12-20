@@ -1,277 +1,823 @@
 <div class="tc-landing">
+  <!-- Top Navigation Bar -->
   <tc-marketing-navbar />
 
-  <!-- Hero -->
-  <section class="tc-hero" aria-labelledby="hero-heading">
-    <div class="tc-hero__glow" aria-hidden="true"></div>
-    <div class="tc-hero__inner">
+  <!-- ============================================================== -->
+  <!-- 1. HERO SECTION (Exact Approved Reference Alignment) -->
+  <!-- ============================================================== -->
+  <section class="tc-hero" id="hero" aria-labelledby="hero-heading">
+    <div class="tc-container tc-hero__inner">
       <div class="tc-hero__content">
-        <span class="tc-badge"><i class="pi pi-cloud"></i> Cloud-Based Education Platform</span>
-        <h1 id="hero-heading">Run Your Institution.<br /><span>Smarter. Together.</span></h1>
+        <!-- Purple Pill Tag with Live Pulse Beacon -->
+        <div class="tc-hero-badge">
+          <span class="tc-pulse-beacon"></span>
+          <span>All-in-One Institution Management Platform</span>
+        </div>
+
+        <!-- Headline with Approved Positioning & Gradient Accent -->
+        <h1 id="hero-heading" class="tc-hero__title">
+          One Platform. Every<br />
+          <span class="tc-hero__title-accent">Learning Institution.</span>
+        </h1>
+
+        <!-- Supporting Text -->
         <p class="tc-hero__lead">
-          ThinkersCave unifies admissions, academics, finance, HR, communication, attendance,
-          examinations, transport, hostel, library, analytics, and automation into one intelligent cloud platform.
+          Manage academics, students, people and daily operations across one or multiple institutions — all from one connected platform.
         </p>
-        <div class="tc-hero__cta">
-          <a href="#cta" class="tc-btn tc-btn--primary tc-btn--lg">
-            <i class="pi pi-calendar"></i> Request Demo
+
+        <!-- 3 Green Checkmark Bullet Points -->
+        <ul class="tc-hero__bullets" aria-label="Key Platform Capabilities">
+          <li>
+            <span class="bullet-check"><i class="pi pi-check"></i></span>
+            <span>Manage multiple institutions under one account</span>
+          </li>
+          <li>
+            <span class="bullet-check"><i class="pi pi-check"></i></span>
+            <span>Handle academics, administration and operations</span>
+          </li>
+          <li>
+            <span class="bullet-check"><i class="pi pi-check"></i></span>
+            <span>Built for schools, colleges, hostels and more</span>
+          </li>
+        </ul>
+
+        <!-- Hero Action Buttons -->
+        <div class="tc-hero__actions">
+          <a
+            href="#demo-request"
+            class="tc-btn tc-btn--purple tc-btn--lg tc-btn--glow"
+            (click)="scrollToSection($event, '#demo-request')"
+          >
+            <span>Request a Demo</span>
+            <i class="pi pi-arrow-right"></i>
           </a>
-          <button type="button" class="tc-btn tc-btn--outline tc-btn--lg" (click)="openEnquiry()">
-            <i class="pi pi-graduation-cap"></i> Admission Enquiry
-          </button>
-          <a [routerLink]="loginRoute()" class="tc-btn tc-btn--outline tc-btn--lg">
-            <i class="pi pi-play"></i> Explore Platform
+
+          <a
+            href="#multi-institute"
+            class="tc-btn tc-btn--outline tc-btn--lg"
+            (click)="scrollToSection($event, '#multi-institute')"
+          >
+            <i class="pi pi-play-circle"></i>
+            <span>Explore Platform</span>
           </a>
         </div>
-        <ul class="tc-hero__trust" aria-label="Platform highlights">
-          <li><i class="pi pi-check"></i> Easy to Use</li>
-          <li><i class="pi pi-check"></i> Cloud Secure</li>
-          <li><i class="pi pi-check"></i> Scalable</li>
-          <li><i class="pi pi-check"></i> 24/7 Support</li>
-        </ul>
       </div>
 
-      <div class="tc-hero__visual">
+      <!-- Right Column: Hero Visual with Real Dashboard Composition & Photo -->
+      <div class="tc-hero__visual-wrap">
         <tc-hero-visual />
       </div>
     </div>
   </section>
 
-  @defer (on viewport) {
-    <!-- Trusted -->
-    <section class="tc-section tc-trusted" id="solutions" aria-labelledby="trusted-heading">
-      <div class="tc-section__inner tc-trusted__grid">
-        <div>
-          <h2 id="trusted-heading">Trusted by Institutions Across India</h2>
-          <p>Leading schools and universities rely on ThinkersCave to run operations at scale.</p>
-        </div>
-        <div class="tc-trusted__logos">
-          @for (logo of logos; track logo) {
-            <span class="tc-logo-pill">{{ logo }}</span>
-          }
-        </div>
-        <div class="tc-trusted__metrics">
-          @for (m of metrics; track m.label) {
-            <div class="tc-stat-card">
-              <strong>{{ m.value }}</strong>
-              <span>{{ m.label }}</span>
+  <!-- ============================================================== -->
+  <!-- 2. PLATFORM ADVANTAGES STRIP (5 Items in Horizontal Row) -->
+  <!-- ============================================================== -->
+  <section class="tc-advantages-strip" aria-label="Key Advantages">
+    <div class="tc-container">
+      <div class="tc-advantages-strip__row">
+        @for (adv of advantages; track adv.title) {
+          <div class="tc-adv-item">
+            <div class="tc-adv-item__icon">
+              <i [class]="'pi ' + adv.icon"></i>
             </div>
-          }
-        </div>
+            <div class="tc-adv-item__text">
+              <strong>{{ adv.title }}</strong>
+            </div>
+          </div>
+        }
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- Platform -->
-    <section class="tc-section" id="platform" aria-labelledby="platform-heading">
-      <div class="tc-section__inner">
-        <header class="tc-section__header">
-          <h2 id="platform-heading">One Platform.<br />Every Department.</h2>
-          <p>Everything you need to manage your institution efficiently.</p>
-        </header>
-        <div class="tc-module-grid">
-          @for (mod of modules; track mod.title) {
-            <article class="tc-module-card" [style.--accent]="mod.color">
-              <span class="tc-module-card__icon"><i [class]="'pi ' + mod.icon"></i></span>
-              <h3>{{ mod.title }}</h3>
-              <p>{{ mod.description }}</p>
-            </article>
-          }
-        </div>
-      </div>
-    </section>
-
-    <!-- Why -->
-    <section class="tc-section tc-section--alt" id="product" aria-labelledby="why-heading">
-      <div class="tc-section__inner">
-        <header class="tc-section__header">
-          <h2 id="why-heading">Why ThinkersCave</h2>
-          <p>Outcomes that matter — not just features on a checklist.</p>
-        </header>
-        <div class="tc-benefit-grid">
-          @for (b of benefits; track b.title) {
-            <article class="tc-benefit-card">
-              <span class="tc-benefit-card__icon"><i [class]="'pi ' + b.icon"></i></span>
-              <h3>{{ b.title }}</h3>
-              <p>{{ b.description }}</p>
-            </article>
-          }
-        </div>
-      </div>
-    </section>
-
-    <!-- Product Experience -->
-    <section class="tc-section" aria-labelledby="experience-heading">
-      <div class="tc-section__inner">
-        <header class="tc-section__header">
-          <h2 id="experience-heading">Product Experience</h2>
-          <p>Designed for every role in your institution.</p>
-        </header>
-        <div class="tc-carousel">
-          <button type="button" class="tc-carousel__nav" (click)="prevSlide()" aria-label="Previous slide">
-            <i class="pi pi-chevron-left"></i>
-          </button>
-          <div class="tc-carousel__stage">
-            <div class="tc-carousel__preview" [style.--accent]="carousel[activeSlide()].accent">
-              <div class="tc-carousel__mock">
-                <div class="tc-carousel__mock-bar"></div>
-                <div class="tc-carousel__mock-body"></div>
+  <!-- ============================================================== -->
+  <!-- 3. GROUP MANAGEMENT SECTION (Genuine Product Preview Visual) -->
+  <!-- ============================================================== -->
+  <section class="tc-section tc-group-section" id="multi-institute" aria-labelledby="group-heading">
+    <div class="tc-container">
+      <div class="tc-group-card-outer">
+        <div class="tc-group-grid">
+          <!-- Left: Genuine Product UI Mockup of Group Management -->
+          <div class="tc-group-preview-col">
+            <div class="tc-group-mockup">
+              <!-- Top Mockup Header Bar -->
+              <div class="tc-group-mockup__topbar">
+                <div class="mockup-brand">
+                  <span class="dot"></span>
+                  <strong>Your Institutions</strong>
+                </div>
+                <div class="mockup-user">
+                  <div class="mockup-avatar"><i class="pi pi-user"></i></div>
+                  <i class="pi pi-chevron-down"></i>
+                </div>
               </div>
-            </div>
-            <div class="tc-carousel__info">
-              <h3>{{ carousel[activeSlide()].title }}</h3>
-              <p>{{ carousel[activeSlide()].description }}</p>
-              <div class="tc-carousel__dots">
-                @for (item of carousel; track item.title; let i = $index) {
-                  <button
-                    type="button"
-                    [class.active]="activeSlide() === i"
-                    (click)="setSlide(i)"
-                    [attr.aria-label]="'Go to ' + item.title"
-                  ></button>
-                }
+
+              <!-- Mockup Content Canvas -->
+              <div class="tc-group-mockup__canvas">
+                <!-- Mini Left Sidebar -->
+                <aside class="tc-group-mockup__sidebar">
+                  <div class="sidebar-item sidebar-item--active"><i class="pi pi-th-large"></i><span>Dashboard</span></div>
+                  <div class="sidebar-item"><i class="pi pi-building"></i><span>Institutions</span></div>
+                  <div class="sidebar-item"><i class="pi pi-graduation-cap"></i><span>Academics</span></div>
+                  <div class="sidebar-item"><i class="pi pi-users"></i><span>Students</span></div>
+                  <div class="sidebar-item"><i class="pi pi-id-card"></i><span>Staff</span></div>
+                  <div class="sidebar-item"><i class="pi pi-clock"></i><span>Attendance</span></div>
+                  <div class="sidebar-item"><i class="pi pi-file-edit"></i><span>Exams</span></div>
+                  <div class="sidebar-item"><i class="pi pi-wallet"></i><span>Finance</span></div>
+                  <div class="sidebar-item"><i class="pi pi-chart-bar"></i><span>Reports</span></div>
+                </aside>
+
+                <!-- Mockup Main Body -->
+                <div class="tc-group-mockup__body">
+                  <!-- Summary Row: 3 Institutions | 7,480 Students | 412 Staff -->
+                  <div class="tc-group-mockup__stats">
+                    <div class="mockup-stat-card">
+                      <div class="stat-icon stat-icon--purple"><i class="pi pi-building"></i></div>
+                      <div class="stat-meta">
+                        <strong>3</strong>
+                        <span>Institutions</span>
+                      </div>
+                    </div>
+
+                    <div class="mockup-stat-card">
+                      <div class="stat-icon stat-icon--emerald"><i class="pi pi-users"></i></div>
+                      <div class="stat-meta">
+                        <strong>7,480</strong>
+                        <span>Students</span>
+                      </div>
+                    </div>
+
+                    <div class="mockup-stat-card">
+                      <div class="stat-icon stat-icon--amber"><i class="pi pi-user"></i></div>
+                      <div class="stat-meta">
+                        <strong>412</strong>
+                        <span>Staff</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Campus Cards Subhead -->
+                  <div class="tc-group-mockup__subtitle">
+                    <span>Your Institutions</span>
+                  </div>
+
+                  <!-- 3 Campus Cards in Row -->
+                  <div class="tc-group-mockup__campuses">
+                    @for (camp of campuses; track camp.id) {
+                      <div class="campus-card">
+                        <div class="campus-card__media">
+                          <img
+                            src="assets/images/landing/institution-campus.webp"
+                            [alt]="camp.name"
+                            loading="lazy"
+                          />
+                        </div>
+                        <div class="campus-card__info">
+                          <strong>{{ camp.name }}</strong>
+                          <span>{{ camp.students }}</span>
+                        </div>
+                      </div>
+                    }
+                  </div>
+                </div>
               </div>
             </div>
           </div>
-          <button type="button" class="tc-carousel__nav" (click)="nextSlide()" aria-label="Next slide">
-            <i class="pi pi-chevron-right"></i>
-          </button>
+
+          <!-- Right: Text & Checkmark Bullets -->
+          <div class="tc-group-text-col">
+            <div class="tc-section-badge">
+              <span>Group Management</span>
+            </div>
+
+            <h2 id="group-heading" class="tc-group-title">
+              One Owner. Multiple Institutions.<br />
+              One Powerful View.
+            </h2>
+
+            <p class="tc-group-desc">
+              Run and manage multiple schools, colleges or hostels from a single account.
+              Get a consolidated overview while each institution works independently.
+            </p>
+
+            <ul class="tc-group-bullets-grid">
+              @for (bullet of groupBullets; track bullet) {
+                <li>
+                  <span class="bullet-check"><i class="pi pi-check"></i></span>
+                  <span>{{ bullet }}</span>
+                </li>
+              }
+            </ul>
+
+            <div class="tc-group-action">
+              <a
+                href="#demo-request"
+                class="tc-btn tc-btn--outline"
+                (click)="scrollToSection($event, '#demo-request')"
+              >
+                <span>Learn More</span>
+                <i class="pi pi-arrow-right"></i>
+              </a>
+            </div>
+          </div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- Capabilities -->
-    <section class="tc-section tc-section--alt" aria-labelledby="capabilities-heading">
-      <div class="tc-section__inner">
-        <header class="tc-section__header">
-          <h2 id="capabilities-heading">Platform Capabilities</h2>
-          <p>Enterprise power without enterprise complexity.</p>
-        </header>
-        <div class="tc-cap-grid">
-          @for (c of capabilities; track c.title) {
-            <article class="tc-cap-card">
-              <i [class]="'pi ' + c.icon"></i>
-              <h3>{{ c.title }}</h3>
-              <p>{{ c.description }}</p>
-            </article>
-          }
+  <!-- ============================================================== -->
+  <!-- 4. BUILT FOR EVERY STAKEHOLDER (3 columns x 2 rows = 6 Cards) -->
+  <!-- ============================================================== -->
+  <section class="tc-section tc-stakeholders-section" id="stakeholders" aria-labelledby="stakeholder-heading">
+    <div class="tc-container">
+      <div class="tc-section-header">
+        <div class="tc-section-badge">
+          <span>Built for Every Stakeholder</span>
         </div>
+        <h2 id="stakeholder-heading">A Complete Solution for Your Institution Ecosystem</h2>
+        <p>Role-based experiences that make everyday work simpler, more connected and more productive.</p>
       </div>
-    </section>
 
-    <!-- Integrations -->
-    <section class="tc-section" id="resources" aria-labelledby="integrations-heading">
-      <div class="tc-section__inner">
-        <header class="tc-section__header">
-          <h2 id="integrations-heading">Integrations</h2>
-          <p>Connect with the tools your institution already uses.</p>
-        </header>
-        <div class="tc-integration-row">
-          @for (int of integrations; track int.name) {
-            <div class="tc-integration-pill">
-              <i [class]="'pi ' + int.icon"></i>
-              <span>{{ int.name }}</span>
+      <div class="tc-stakeholders-row">
+        @for (s of stakeholders; track s.id) {
+          <article class="tc-stakeholder-card">
+            <!-- Top Photo (16:10 ratio, clean rounded) -->
+            <div class="tc-stakeholder-card__media">
+              <picture>
+                <source [srcset]="s.imageWebp" type="image/webp" />
+                <img [src]="s.imagePng" [alt]="s.title" loading="lazy" width="420" height="260" />
+              </picture>
+            </div>
+
+            <!-- Card Body -->
+            <div class="tc-stakeholder-card__body">
+              <div class="tc-stakeholder-card__icon" [style.background]="s.iconBg" [style.color]="s.iconColor">
+                <i [class]="'pi ' + s.icon"></i>
+              </div>
+
+              <h3 class="tc-stakeholder-card__title">{{ s.title }}</h3>
+              <p class="tc-stakeholder-card__desc">{{ s.subtitle }}</p>
+
+              <button
+                type="button"
+                class="tc-stakeholder-card__link"
+                (click)="openStakeholderModal(s)"
+                [attr.aria-label]="'Learn more about ' + s.title"
+              >
+                <span>Learn More</span>
+                <i class="pi pi-arrow-right"></i>
+              </button>
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================== -->
+  <!-- 5. VERIFIED PRODUCT CAPABILITIES STRIP (No Invented Statistics) -->
+  <!-- ============================================================== -->
+  <section class="tc-trust-strip" aria-label="Platform Architecture Strengths">
+    <div class="tc-container">
+      <div class="tc-trust-strip__inner">
+        <div class="tc-trust-label">
+          <span>Verified Capabilities</span>
+        </div>
+
+        <div class="tc-trust-metrics">
+          @for (st of strengths; track st.title) {
+            <div class="tc-trust-stat">
+              <div class="tc-trust-stat__icon" [style.color]="st.color">
+                <i [class]="'pi ' + st.icon"></i>
+              </div>
+              <div class="tc-trust-stat__data">
+                <strong>{{ st.title }}</strong>
+                <span>{{ st.desc }}</span>
+              </div>
             </div>
           }
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- Testimonials -->
-    <section class="tc-section tc-section--alt" aria-labelledby="stories-heading">
-      <div class="tc-section__inner">
-        <header class="tc-section__header">
-          <h2 id="stories-heading">Customer Stories</h2>
-          <p>Real results from institutions like yours.</p>
-        </header>
-        <div class="tc-testimonial-grid">
-          @for (t of testimonials; track t.institution) {
-            <blockquote class="tc-testimonial">
-              <p>"{{ t.quote }}"</p>
-              <footer>
-                <strong>{{ t.author }}</strong>
-                <span>{{ t.role }}, {{ t.institution }}</span>
-              </footer>
-            </blockquote>
-          }
+  <!-- ============================================================== -->
+  <!-- 6. COMPLETE MODULE ECOSYSTEM (10 Cards in 5x2 grid) -->
+  <!-- ============================================================== -->
+  <section class="tc-section tc-modules-section" id="modules" aria-labelledby="modules-heading">
+    <div class="tc-container">
+      <div class="tc-section-header">
+        <h2 id="modules-heading">Everything You Need to Run a Modern Institution</h2>
+        <p>Powerful, easy-to-use modules that work together to digitize your entire institution.</p>
+      </div>
+
+      <div class="tc-modules-grid">
+        @for (m of modules; track m.id) {
+          <article class="tc-module-box" (click)="openModuleModal(m)" tabindex="0">
+            <div class="tc-module-box__icon" [style.background]="m.accentBg" [style.color]="m.color">
+              <i [class]="'pi ' + m.icon"></i>
+            </div>
+            <div class="tc-module-box__text">
+              <h3>{{ m.title }}</h3>
+              <p>{{ m.description }}</p>
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================== -->
+  <!-- 7. WHY CHOOSE THINKERSCAVE (4 Columns) -->
+  <!-- ============================================================== -->
+  <section class="tc-section tc-why-section" id="why-choose" aria-labelledby="why-heading">
+    <div class="tc-container">
+      <div class="tc-section-header">
+        <h2 id="why-heading">Why Choose ThinkersCave</h2>
+        <p>Built for institutions seeking stability, clarity, and scalable growth.</p>
+      </div>
+
+      <div class="tc-why-grid">
+        @for (p of pillars; track p.title) {
+          <div class="tc-why-col">
+            <div class="tc-why-col__icon">
+              <i [class]="'pi ' + p.icon"></i>
+            </div>
+            <div class="tc-why-col__text">
+              <h3>{{ p.title }}</h3>
+              <p>{{ p.description }}</p>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================== -->
+  <!-- 8. CAMPUS CTA SECTION (Exact Reference Alignment) -->
+  <!-- ============================================================== -->
+  <section class="tc-section tc-cta-section" aria-label="Call to Action">
+    <div class="tc-container">
+      <div class="tc-cta-card">
+        <div class="tc-cta-card__content">
+          <h2 class="tc-cta-card__title">
+            A Better Way to Run<br />
+            Your Institution Starts Here.
+          </h2>
+
+          <p class="tc-cta-card__desc">
+            Bring your academics, administration and institutional operations together with ThinkersCave.
+          </p>
+
+          <div class="tc-cta-card__actions">
+            <a
+              href="#demo-request"
+              class="tc-btn tc-btn--white tc-btn--lg"
+              (click)="scrollToSection($event, '#demo-request')"
+            >
+              <span>Request a Demo</span>
+              <i class="pi pi-arrow-right"></i>
+            </a>
+
+            <a
+              href="#multi-institute"
+              class="tc-btn tc-btn--outline-white tc-btn--lg"
+              (click)="scrollToSection($event, '#multi-institute')"
+            >
+              <span>Explore Platform</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="tc-cta-card__media">
+          <picture>
+            <source srcset="assets/images/landing/institution-campus.webp" type="image/webp" />
+            <img
+              src="assets/images/landing/institution-campus.png"
+              alt="Modern University Campus with Active Students"
+              loading="lazy"
+              width="600"
+              height="380"
+              class="tc-cta-campus-photo"
+            />
+          </picture>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- Pricing -->
-    <section class="tc-section" id="pricing" aria-labelledby="pricing-heading">
-      <div class="tc-section__inner">
-        <header class="tc-section__header">
-          <h2 id="pricing-heading">Simple, Transparent Pricing</h2>
-          <p>Core features included. Scale as your institution grows.</p>
-        </header>
+  <!-- ============================================================== -->
+  <!-- 9. SUBSCRIPTION PRICING PLANS (Connected to Live Public API) -->
+  <!-- ============================================================== -->
+  <section class="tc-section tc-pricing-section" id="pricing" aria-labelledby="pricing-heading">
+    <div class="tc-container">
+      <div class="tc-section-header">
+        <div class="tc-section-badge"><span>Pricing & Plans</span></div>
+        <h2 id="pricing-heading">Simple, Transparent Pricing for Every Stage</h2>
+        <p>Core features included with no hidden fees. Upgrade as your institution grows.</p>
 
-        <div class="tc-billing-toggle">
-          <button type="button" [class.active]="!yearlyBilling()" (click)="yearlyBilling.set(false)">Monthly</button>
-          <button type="button" [class.active]="yearlyBilling()" (click)="yearlyBilling.set(true)">
-            Yearly <span class="tc-save">Save 20%</span>
+        <!-- Monthly vs. Yearly Switch -->
+        <div class="tc-billing-switch">
+          <button
+            type="button"
+            class="switch-btn"
+            [class.switch-btn--active]="!yearlyBilling()"
+            (click)="yearlyBilling.set(false)"
+          >
+            Monthly
+          </button>
+          <button
+            type="button"
+            class="switch-btn"
+            [class.switch-btn--active]="yearlyBilling()"
+            (click)="yearlyBilling.set(true)"
+          >
+            Yearly
+            <span class="save-tag">Save 20%</span>
           </button>
         </div>
+      </div>
 
-        <div class="tc-pricing-grid">
-          @for (plan of plans(); track plan.id) {
-            <article class="tc-price-card" [class.tc-price-card--popular]="plan.popular" [class.tc-price-card--enterprise]="plan.enterprise">
-              @if (plan.popular) {
-                <span class="tc-price-card__badge"><i class="pi pi-crown"></i> Most Popular</span>
-              }
-              <h3>{{ plan.name }}</h3>
-              <div class="tc-price-card__amount">
-                {{ priceForPlan(plan) }}
+      <div class="tc-pricing-grid">
+        @for (plan of plans(); track plan.id) {
+          <article
+            class="tc-pricing-card"
+            [class.tc-pricing-card--popular]="plan.popular"
+            [class.tc-pricing-card--enterprise]="plan.enterprise"
+          >
+            @if (plan.popular) {
+              <div class="popular-ribbon">Most Popular</div>
+            }
+
+            <div class="tc-pricing-card__header">
+              <h3 class="plan-name">{{ plan.name }}</h3>
+              <p class="plan-desc">{{ plan.description }}</p>
+
+              <div class="plan-price">
+                <span class="amount">{{ priceForPlan(plan) }}</span>
                 @if (!plan.enterprise) {
-                  <small>/{{ yearlyBilling() ? 'year' : 'month' }}</small>
+                  <span class="period">/ month</span>
                 }
               </div>
-              <p>{{ plan.description }}</p>
-              <ul>
-                @for (f of plan.features; track f) {
-                  <li><i class="pi pi-check"></i> {{ f }}</li>
-                }
-              </ul>
-              <a href="#cta" class="tc-btn" [class.tc-btn--primary]="plan.popular" [class.tc-btn--outline]="!plan.popular">
-                {{ plan.enterprise ? 'Contact Sales' : 'Get Started' }}
-              </a>
-            </article>
-          }
-        </div>
-      </div>
-    </section>
+              @if (yearlyBilling()) {
+                <span class="billed-annually">Billed annually</span>
+              }
+            </div>
 
-    <!-- FAQ -->
-    <section class="tc-section tc-section--alt" aria-labelledby="faq-heading">
-      <div class="tc-section__inner tc-faq">
-        <header class="tc-section__header">
-          <h2 id="faq-heading">Frequently Asked Questions</h2>
-        </header>
+            <!-- Limits List -->
+            <ul class="tc-pricing-card__limits">
+              @for (limit of plan.limits; track limit) {
+                <li>
+                  <i class="pi pi-check"></i>
+                  <span>{{ limit }}</span>
+                </li>
+              }
+            </ul>
+
+            <!-- Features List -->
+            <ul class="tc-pricing-card__features">
+              @for (feature of plan.features; track feature) {
+                <li>
+                  <i class="pi pi-check-circle"></i>
+                  <span>{{ feature }}</span>
+                </li>
+              }
+            </ul>
+
+            <div class="tc-pricing-card__footer">
+              <a
+                href="#demo-request"
+                class="tc-btn tc-btn--full"
+                [class.tc-btn--purple]="plan.popular"
+                [class.tc-btn--outline]="!plan.popular"
+                (click)="scrollToSection($event, '#demo-request')"
+              >
+                <span>{{ plan.ctaText || 'Get Started' }}</span>
+                <i class="pi pi-arrow-right"></i>
+              </a>
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================== -->
+  <!-- 10. FREQUENTLY ASKED QUESTIONS (10-Item Accordion) -->
+  <!-- ============================================================== -->
+  <section class="tc-section tc-faq-section" id="faq" aria-labelledby="faq-heading">
+    <div class="tc-container tc-faq-container">
+      <div class="tc-section-header">
+        <div class="tc-section-badge"><span>Frequently Asked Questions</span></div>
+        <h2 id="faq-heading">Everything You Need to Know</h2>
+        <p>Answers to common questions about ThinkersCave features, setup and pricing.</p>
+      </div>
+
+      <div class="tc-faq-accordion">
         <p-accordion [multiple]="true">
           @for (faq of faqs; track faq.question) {
             <p-accordionTab [header]="faq.question">
-              <p>{{ faq.answer }}</p>
+              <p class="faq-answer-text">{{ faq.answer }}</p>
             </p-accordionTab>
           }
         </p-accordion>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- Final CTA -->
-    <section class="tc-cta" id="cta" aria-labelledby="cta-heading">
-      <div class="tc-cta__inner">
-        <h2 id="cta-heading">Ready to Transform Your Institution?</h2>
-        <p>Join hundreds of institutions running smarter on ThinkersCave.</p>
-        <div class="tc-cta__actions">
-          <a href="mailto:sales@thinkerscave.com" class="tc-btn tc-btn--primary tc-btn--lg">Request Demo</a>
-          <a href="mailto:sales@thinkerscave.com" class="tc-btn tc-btn--outline tc-btn--lg">Contact Sales</a>
+  <!-- ============================================================== -->
+  <!-- 11. GUIDED DEMO REQUEST & CONTACT FORM (Reactive Form) -->
+  <!-- ============================================================== -->
+  <section class="tc-section tc-demo-section" id="demo-request" aria-labelledby="demo-heading">
+    <div class="tc-container">
+      <div class="tc-demo-grid">
+        <!-- Left: Form Narrative -->
+        <div class="tc-demo-info">
+          <div class="tc-section-badge"><span>Schedule a Consultation</span></div>
+          <h2 id="demo-heading" class="tc-demo-title">
+            See ThinkersCave in Action for Your Institution
+          </h2>
+          <p class="tc-demo-desc">
+            Get a tailored walkthrough with one of our institutional architecture specialists.
+            We will show you exactly how ThinkersCave streamlines your daily operations.
+          </p>
+
+          <div class="tc-demo-perks">
+            <div class="perk-item">
+              <div class="perk-icon"><i class="pi pi-clock"></i></div>
+              <div class="perk-text">
+                <strong>30-Minute Tailored Session</strong>
+                <span>Focused directly on your institution's specific requirements.</span>
+              </div>
+            </div>
+
+            <div class="perk-item">
+              <div class="perk-icon"><i class="pi pi-shield"></i></div>
+              <div class="perk-text">
+                <strong>Zero Obligation</strong>
+                <span>Free trial access with test sample data provided.</span>
+              </div>
+            </div>
+
+            <div class="perk-item">
+              <div class="perk-icon"><i class="pi pi-sparkles"></i></div>
+              <div class="perk-text">
+                <strong>Role-Based Guidance</strong>
+                <span>Clear demonstrations for administrators, teachers & finance.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Reactive Lead / Demo Form -->
+        <div class="tc-demo-form-card">
+          @if (demoSuccess()) {
+            <div class="tc-form-success">
+              <div class="success-icon"><i class="pi pi-check-circle"></i></div>
+              <h3>Thank You!</h3>
+              <p>Your demo request has been received. Our team will reach out within 24 business hours.</p>
+              <button type="button" class="tc-btn tc-btn--outline" (click)="resetDemoSuccess()">
+                <span>Submit Another Request</span>
+              </button>
+            </div>
+          } @else {
+            <form [formGroup]="demoForm" (ngSubmit)="submitDemoRequest()" class="tc-form" novalidate>
+              <h3 class="form-title">Request a Personalized Demo</h3>
+
+              <div class="form-group">
+                <label for="fullName">Your Full Name *</label>
+                <input
+                  id="fullName"
+                  type="text"
+                  formControlName="fullName"
+                  placeholder="e.g. Dr. Rajesh Sharma"
+                  class="tc-input"
+                  [class.tc-input--error]="demoForm.get('fullName')?.invalid && demoForm.get('fullName')?.touched"
+                />
+                @if (demoForm.get('fullName')?.invalid && demoForm.get('fullName')?.touched) {
+                  <small class="field-error">Full name is required.</small>
+                }
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="email">Work Email *</label>
+                  <input
+                    id="email"
+                    type="email"
+                    formControlName="email"
+                    placeholder="name@institution.edu"
+                    class="tc-input"
+                    [class.tc-input--error]="demoForm.get('email')?.invalid && demoForm.get('email')?.touched"
+                  />
+                  @if (demoForm.get('email')?.invalid && demoForm.get('email')?.touched) {
+                    <small class="field-error">Valid email address is required.</small>
+                  }
+                </div>
+
+                <div class="form-group">
+                  <label for="phoneNumber">Phone / WhatsApp *</label>
+                  <input
+                    id="phoneNumber"
+                    type="tel"
+                    formControlName="phoneNumber"
+                    placeholder="+91 98765 43210"
+                    class="tc-input"
+                    [class.tc-input--error]="demoForm.get('phoneNumber')?.invalid && demoForm.get('phoneNumber')?.touched"
+                  />
+                  @if (demoForm.get('phoneNumber')?.invalid && demoForm.get('phoneNumber')?.touched) {
+                    <small class="field-error">Valid phone number is required.</small>
+                  }
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="institutionName">Institution Name *</label>
+                  <input
+                    id="institutionName"
+                    type="text"
+                    formControlName="institutionName"
+                    placeholder="e.g. Delhi Public School"
+                    class="tc-input"
+                    [class.tc-input--error]="demoForm.get('institutionName')?.invalid && demoForm.get('institutionName')?.touched"
+                  />
+                  @if (demoForm.get('institutionName')?.invalid && demoForm.get('institutionName')?.touched) {
+                    <small class="field-error">Institution name is required.</small>
+                  }
+                </div>
+
+                <div class="form-group">
+                  <label for="institutionType">Institution Type *</label>
+                  <select id="institutionType" formControlName="institutionType" class="tc-select">
+                    <option value="K-12 School">K-12 School</option>
+                    <option value="Degree College">Degree College</option>
+                    <option value="Multi-Campus Group">Multi-Campus Group</option>
+                    <option value="Residential Hostel">Residential Hostel</option>
+                    <option value="Coaching / Training">Coaching / Training</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="message">Tell us about your requirements (optional)</label>
+                <textarea
+                  id="message"
+                  formControlName="message"
+                  rows="3"
+                  placeholder="Number of students, current challenges, or specific modules you need..."
+                  class="tc-textarea"
+                ></textarea>
+              </div>
+
+              <button
+                type="submit"
+                class="tc-btn tc-btn--purple tc-btn--lg tc-btn--full"
+                [disabled]="demoSubmitting()"
+              >
+                @if (demoSubmitting()) {
+                  <i class="pi pi-spin pi-spinner"></i>
+                  <span>Scheduling Your Demo...</span>
+                } @else {
+                  <span>Submit Demo Request</span>
+                  <i class="pi pi-arrow-right"></i>
+                }
+              </button>
+            </form>
+          }
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <tc-marketing-footer />
-  } @placeholder {
-    <div class="tc-skeleton" aria-hidden="true"></div>
+  <!-- ============================================================== -->
+  <!-- INTERACTIVE MODAL 1: STAKEHOLDER DETAIL DIALOG -->
+  <!-- ============================================================== -->
+  @if (selectedStakeholder(); as st) {
+    <div class="tc-modal-backdrop" (click)="closeStakeholderModal()">
+      <div class="tc-modal-dialog" (click)="$event.stopPropagation()" role="dialog" [attr.aria-label]="st.title">
+        <button type="button" class="tc-modal-close" (click)="closeStakeholderModal()" aria-label="Close dialog">
+          <i class="pi pi-times"></i>
+        </button>
+
+        <div class="tc-modal-header">
+          <div class="modal-icon" [style.background]="st.iconBg" [style.color]="st.iconColor">
+            <i [class]="'pi ' + st.icon"></i>
+          </div>
+          <div>
+            <span class="modal-badge">{{ st.badge }}</span>
+            <h2>{{ st.title }}</h2>
+          </div>
+        </div>
+
+        <div class="tc-modal-body">
+          <blockquote class="modal-quote">"{{ st.quote }}"</blockquote>
+          <p class="modal-description">{{ st.description }}</p>
+
+          <div class="modal-section">
+            <h4>Key Capabilities & Benefits</h4>
+            <ul class="modal-list">
+              @for (benefit of st.keyBenefits; track benefit) {
+                <li>
+                  <i class="pi pi-check-circle"></i>
+                  <span>{{ benefit }}</span>
+                </li>
+              }
+            </ul>
+          </div>
+
+          <div class="modal-section">
+            <h4>Day-to-Day Workflow Highlights</h4>
+            <ul class="modal-list">
+              @for (wf of st.workflowHighlights; track wf) {
+                <li>
+                  <i class="pi pi-arrow-right"></i>
+                  <span>{{ wf }}</span>
+                </li>
+              }
+            </ul>
+          </div>
+        </div>
+
+        <div class="tc-modal-footer">
+          <button type="button" class="tc-btn tc-btn--outline" (click)="closeStakeholderModal()">
+            <span>Close</span>
+          </button>
+          <a
+            href="#demo-request"
+            class="tc-btn tc-btn--purple"
+            (click)="closeStakeholderModal(); scrollToSection($event, '#demo-request')"
+          >
+            <span>See Demo for {{ st.title }}</span>
+            <i class="pi pi-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </div>
   }
 
-  <tc-admission-enquiry-modal />
+  <!-- ============================================================== -->
+  <!-- INTERACTIVE MODAL 2: MODULE DETAIL DIALOG -->
+  <!-- ============================================================== -->
+  @if (selectedModule(); as mod) {
+    <div class="tc-modal-backdrop" (click)="closeModuleModal()">
+      <div class="tc-modal-dialog" (click)="$event.stopPropagation()" role="dialog" [attr.aria-label]="mod.title">
+        <button type="button" class="tc-modal-close" (click)="closeModuleModal()" aria-label="Close dialog">
+          <i class="pi pi-times"></i>
+        </button>
+
+        <div class="tc-modal-header">
+          <div class="modal-icon" [style.background]="mod.accentBg" [style.color]="mod.color">
+            <i [class]="'pi ' + mod.icon"></i>
+          </div>
+          <div>
+            <span class="modal-badge">{{ mod.category }}</span>
+            <h2>{{ mod.title }} Module</h2>
+          </div>
+        </div>
+
+        <div class="tc-modal-body">
+          <p class="modal-description">{{ mod.description }}</p>
+
+          <div class="modal-section">
+            <h4>Standard Operational Features</h4>
+            <ul class="modal-list">
+              @for (feat of mod.keyFeatures; track feat) {
+                <li>
+                  <i class="pi pi-check"></i>
+                  <span>{{ feat }}</span>
+                </li>
+              }
+            </ul>
+          </div>
+
+          <div class="modal-section">
+            <h4>How it Fits into Daily Operations</h4>
+            <ol class="modal-ordered-list">
+              @for (step of mod.workflowSteps; track step) {
+                <li>{{ step }}</li>
+              }
+            </ol>
+          </div>
+        </div>
+
+        <div class="tc-modal-footer">
+          <button type="button" class="tc-btn tc-btn--outline" (click)="closeModuleModal()">
+            <span>Close</span>
+          </button>
+          <a
+            href="#demo-request"
+            class="tc-btn tc-btn--purple"
+            (click)="closeModuleModal(); scrollToSection($event, '#demo-request')"
+          >
+            <span>Request Demo for {{ mod.title }}</span>
+            <i class="pi pi-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- Global Footer -->
+  <tc-marketing-footer />
 </div>

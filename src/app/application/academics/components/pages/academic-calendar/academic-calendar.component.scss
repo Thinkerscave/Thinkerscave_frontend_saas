@@ -205,12 +205,13 @@
 
 .ac-day:not(.ac-day--muted) {
   transition: border-color var(--tc-anim-duration-fast, 150ms) ease,
-              box-shadow var(--tc-anim-duration-fast, 150ms) ease;
+    box-shadow var(--tc-anim-duration-fast, 150ms) ease;
 
   &:hover {
     border-color: color-mix(in srgb, var(--tc-primary-600, #2563eb) 45%, var(--tc-border, #e2e8f0));
     box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
   }
+
   cursor: pointer;
 }
 
@@ -321,11 +322,25 @@
   border-left-color: var(--tc-text-muted);
 }
 
-.ac-legend__dot[data-tone='holiday'] { background: #f59e0b; }
-.ac-legend__dot[data-tone='exam'] { background: #ec4899; }
-.ac-legend__dot[data-tone='school'] { background: #7c3aed; }
-.ac-legend__dot[data-tone='academic'] { background: #10b981; }
-.ac-legend__dot[data-tone='default'] { background: #64748b; }
+.ac-legend__dot[data-tone='holiday'] {
+  background: #f59e0b;
+}
+
+.ac-legend__dot[data-tone='exam'] {
+  background: #ec4899;
+}
+
+.ac-legend__dot[data-tone='school'] {
+  background: #7c3aed;
+}
+
+.ac-legend__dot[data-tone='academic'] {
+  background: #10b981;
+}
+
+.ac-legend__dot[data-tone='default'] {
+  background: #64748b;
+}
 
 .ac-legend {
   display: flex;
@@ -583,7 +598,10 @@
   border-bottom: 0;
 }
 
-.ac-table tbody tr { transition: background-color var(--tc-anim-duration-fast, 150ms) ease; }
+.ac-table tbody tr {
+  transition: background-color var(--tc-anim-duration-fast, 150ms) ease;
+}
+
 .ac-table tbody tr:hover {
   background: color-mix(in srgb, var(--tc-primary-600, #2563eb) 4%, #fff);
 }
@@ -740,22 +758,30 @@
 
 .ac-skeleton {
   border-radius: 12px;
-  background: linear-gradient(
-    90deg,
-    color-mix(in srgb, var(--tc-surface-300, #e2e8f0) 45%, transparent),
-    color-mix(in srgb, var(--tc-surface-300, #e2e8f0) 18%, transparent),
-    color-mix(in srgb, var(--tc-surface-300, #e2e8f0) 45%, transparent)
-  );
+  background: linear-gradient(90deg,
+      color-mix(in srgb, var(--tc-surface-300, #e2e8f0) 45%, transparent),
+      color-mix(in srgb, var(--tc-surface-300, #e2e8f0) 18%, transparent),
+      color-mix(in srgb, var(--tc-surface-300, #e2e8f0) 45%, transparent));
   background-size: 200% 100%;
   animation: ac-shimmer 1.2s ease-in-out infinite;
 }
 
-.ac-skeleton--context { height: 48px; }
-.ac-skeleton--cal { height: 420px; }
+.ac-skeleton--context {
+  height: 48px;
+}
+
+.ac-skeleton--cal {
+  height: 420px;
+}
 
 @keyframes ac-shimmer {
-  0% { background-position: 100% 0; }
-  100% { background-position: -100% 0; }
+  0% {
+    background-position: 100% 0;
+  }
+
+  100% {
+    background-position: -100% 0;
+  }
 }
 
 .ac-form {
@@ -900,6 +926,7 @@
 }
 
 @media print {
+
   .ac-side,
   .ac-topbar,
   tc-saas-page-header,

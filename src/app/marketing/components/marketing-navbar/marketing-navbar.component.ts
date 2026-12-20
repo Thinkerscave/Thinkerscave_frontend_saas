@@ -4,6 +4,12 @@ import { RouterModule } from '@angular/router';
 import { OrganizationContextService } from '../../../core/services/organization-context.service';
 import { AdmissionEnquiryService } from '../../../services/admission-enquiry.service';
 
+interface NavLinkItem {
+  label: string;
+  href: string;
+  hasDropdown?: boolean;
+}
+
 @Component({
   selector: 'tc-marketing-navbar',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -18,17 +24,18 @@ export class MarketingNavbarComponent {
   readonly scrolled = signal(false);
   readonly mobileOpen = signal(false);
 
-  readonly navLinks = [
-    { label: 'Product', href: '#product' },
-    { label: 'Solutions', href: '#solutions' },
-    { label: 'Platform', href: '#platform' },
-    { label: 'Resources', href: '#resources' },
-    { label: 'Pricing', href: '#pricing' }
+  // Exact navigation items matching Figma reference
+  readonly navLinks: NavLinkItem[] = [
+    { label: 'Product', href: '#modules', hasDropdown: true },
+    { label: 'Solutions', href: '#stakeholders', hasDropdown: true },
+    { label: 'For Institutions', href: '#multi-institute', hasDropdown: true },
+    { label: 'Resources', href: '#faq', hasDropdown: true },
+    { label: 'Pricing', href: '#pricing', hasDropdown: false }
   ];
 
   @HostListener('window:scroll')
   onScroll(): void {
-    this.scrolled.set(window.scrollY > 24);
+    this.scrolled.set(window.scrollY > 20);
   }
 
   scrollToSection(event: Event, href: string): void {
