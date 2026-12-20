@@ -1,43 +1,70 @@
 <header class="tc-nav" [class.tc-nav--scrolled]="scrolled()" role="banner">
   <div class="tc-nav__inner">
-    <a routerLink="/" class="tc-nav__brand" aria-label="ThinkersCave home">
+    <!-- Brand Identity (Figma Logo) -->
+    <a routerLink="/" class="tc-nav__brand" aria-label="ThinkersCave Home">
       <span class="tc-nav__logo" aria-hidden="true">
         <i class="pi pi-graduation-cap"></i>
       </span>
       <span class="tc-nav__brand-text">
-        <strong>ThinkersCave</strong>
-        <small>School ERP Redefined</small>
+        <span class="brand-name">ThinkersCave</span>
+        <span class="brand-tagline">Institution Management Platform</span>
       </span>
     </a>
 
-    <nav class="tc-nav__links" aria-label="Primary">
+    <!-- Primary Nav Links -->
+    <nav class="tc-nav__links" aria-label="Primary navigation">
       @for (link of navLinks; track link.href) {
-        <a [href]="link.href" class="tc-nav__link" (click)="scrollToSection($event, link.href)">{{ link.label }}</a>
+        <a [href]="link.href" class="tc-nav__link" (click)="scrollToSection($event, link.href)">
+          <span>{{ link.label }}</span>
+          @if (link.hasDropdown) {
+            <i class="pi pi-chevron-down nav-caret"></i>
+          }
+        </a>
       }
     </nav>
 
+    <!-- Header Actions (Pill buttons matching Figma) -->
     <div class="tc-nav__actions">
-      <a [routerLink]="loginRoute()" class="tc-btn tc-btn--ghost">Login</a>
-      <button type="button" class="tc-btn tc-btn--ghost" (click)="openEnquiry()">
-        <i class="pi pi-graduation-cap"></i> Admission Enquiry
-      </button>
-      <a href="#cta" class="tc-btn tc-btn--primary">Request Demo</a>
-      <button type="button" class="tc-nav__menu-btn" (click)="toggleMobile()" [attr.aria-expanded]="mobileOpen()" aria-label="Toggle menu">
+      <a [routerLink]="loginRoute()" class="tc-btn-pill tc-btn-pill--login">
+        <span>Log in</span>
+      </a>
+
+      <a href="#demo-request" class="tc-btn-pill tc-btn-pill--demo" (click)="scrollToSection($event, '#demo-request')">
+        <span>Request a Demo</span>
+      </a>
+
+      <!-- Mobile Hamburger Button -->
+      <button
+        type="button"
+        class="tc-nav__menu-btn"
+        (click)="toggleMobile()"
+        [attr.aria-expanded]="mobileOpen()"
+        aria-label="Toggle navigation menu"
+      >
         <i class="pi" [class.pi-bars]="!mobileOpen()" [class.pi-times]="mobileOpen()"></i>
       </button>
     </div>
   </div>
 
+  <!-- Mobile Drawer Menu -->
   @if (mobileOpen()) {
     <div class="tc-nav__mobile" role="dialog" aria-label="Mobile navigation">
-      @for (link of navLinks; track link.href) {
-        <a [href]="link.href" class="tc-nav__mobile-link" (click)="scrollToSection($event, link.href)">{{ link.label }}</a>
-      }
-      <a [routerLink]="loginRoute()" class="tc-btn tc-btn--ghost" (click)="closeMobile()">Login</a>
-      <button type="button" class="tc-btn tc-btn--ghost" (click)="openEnquiry()">
-        <i class="pi pi-graduation-cap"></i> Admission Enquiry
-      </button>
-      <a href="#cta" class="tc-btn tc-btn--primary" (click)="closeMobile()">Request Demo</a>
+      <div class="tc-nav__mobile-links">
+        @for (link of navLinks; track link.href) {
+          <a [href]="link.href" class="tc-nav__mobile-link" (click)="scrollToSection($event, link.href)">
+            <span>{{ link.label }}</span>
+          </a>
+        }
+      </div>
+
+      <div class="tc-nav__mobile-actions">
+        <a [routerLink]="loginRoute()" class="tc-btn-pill tc-btn-pill--login tc-btn-pill--full" (click)="closeMobile()">
+          <span>Log in to Portal</span>
+        </a>
+        <a href="#demo-request" class="tc-btn-pill tc-btn-pill--demo tc-btn-pill--full" (click)="scrollToSection($event, '#demo-request')">
+          <span>Request a Demo</span>
+        </a>
+      </div>
     </div>
   }
 </header>

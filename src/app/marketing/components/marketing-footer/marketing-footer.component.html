@@ -1,42 +1,66 @@
 <footer class="tc-footer" role="contentinfo">
-  <div class="tc-footer__grid">
-    <div class="tc-footer__brand">
-      <div class="tc-footer__logo">
-        <i class="pi pi-graduation-cap" aria-hidden="true"></i>
-        <strong>ThinkersCave</strong>
+  <div class="tc-footer__inner">
+    <div class="tc-footer__top">
+      <!-- Brand & Mission Column -->
+      <div class="tc-footer__brand">
+        <div class="tc-footer__logo">
+          <div class="tc-footer__icon">
+            <i class="pi pi-graduation-cap" aria-hidden="true"></i>
+          </div>
+          <div>
+            <strong>ThinkersCave</strong>
+            <small>Institution Management Platform</small>
+          </div>
+        </div>
+
+        <p class="tc-footer__mission">
+          The next-generation cloud operating system for educational institutions. Unifying admissions,
+          academics, fees, attendance, and stakeholder portals on one resilient platform.
+        </p>
+
+        <div class="tc-footer__socials" aria-label="Official Social Channels">
+          @for (s of socials; track s.label) {
+            <a [href]="s.href" target="_blank" rel="noopener noreferrer" [attr.aria-label]="s.label">
+              <i [class]="'pi ' + s.icon"></i>
+            </a>
+          }
+        </div>
       </div>
-      <p>Enterprise-grade school ERP for institutions that demand excellence.</p>
-      <div class="tc-footer__socials">
-        @for (s of socials; track s.label) {
-          <a href="#" [attr.aria-label]="s.label"><i [class]="'pi ' + s.icon"></i></a>
+
+      <!-- Navigation Link Columns -->
+      <div class="tc-footer__links-grid">
+        @for (col of columns; track col.title) {
+          <div class="tc-footer__col">
+            <h4>{{ col.title }}</h4>
+            <ul>
+              @for (link of col.links; track link.label) {
+                <li>
+                  @if (link.routerLink) {
+                    <a [routerLink]="link.routerLink">{{ link.label }}</a>
+                  } @else {
+                    <a [href]="link.href || '#'" (click)="handleLinkClick($event, link)">{{ link.label }}</a>
+                  }
+                </li>
+              }
+            </ul>
+          </div>
         }
       </div>
     </div>
 
-    @for (col of columns; track col.title) {
-      <div class="tc-footer__col">
-        <h4>{{ col.title }}</h4>
-        <ul>
-          @for (link of col.links; track link) {
-            <li><a href="#">{{ link }}</a></li>
-          }
-        </ul>
+    <!-- Bottom Copyright & Security Strip -->
+    <div class="tc-footer__bottom">
+      <div class="tc-footer__copy">
+        <span>&copy; {{ currentYear }} ThinkersCave. All rights reserved.</span>
+        <span class="sep">·</span>
+        <span>Built for modern educational institutions worldwide.</span>
       </div>
-    }
 
-    <div class="tc-footer__newsletter">
-      <h4>Newsletter</h4>
-      <p>Product updates and education insights, monthly.</p>
-      <form class="tc-footer__form" (submit)="$event.preventDefault()">
-        <label class="sr-only" for="newsletter-email">Email</label>
-        <input id="newsletter-email" type="email" placeholder="you@institution.edu" />
-        <button type="submit">Subscribe</button>
-      </form>
+      <div class="tc-footer__security">
+        <span><i class="pi pi-shield"></i> Bank-Grade Data Security</span>
+        <span class="sep">·</span>
+        <span><i class="pi pi-lock"></i> Strict Multi-Tenant Isolation</span>
+      </div>
     </div>
-  </div>
-
-  <div class="tc-footer__bottom">
-    <span>&copy; {{ currentYear }} ThinkersCave. All rights reserved.</span>
-    <span>Built for institutions across India and beyond.</span>
   </div>
 </footer>
